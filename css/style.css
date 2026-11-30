@@ -27,6 +27,7 @@ main{position:relative;z-index:3}
 .label.ink{color:var(--ink)}
 .muted{color:var(--ink-3)}
 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero .h1 .line:first-child,.hero .h1 .line:first-child .gloss{padding-bottom:.22em;margin-bottom:-.22em}   /* hero line 1: room for the "y" descender so the mask never clips it (layout unchanged) */
 .line > span{display:inline-block;will-change:transform,filter}
 
 /* ---------- nav ---------- */
