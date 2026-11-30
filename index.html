@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo — Your body speaks. Kairo translates.</title>
+<link rel="stylesheet" href="node_modules/@fontsource/inter-tight/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter-tight/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter-tight/600.css">
+<link rel="stylesheet" href="node_modules/lenis/dist/lenis.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%230D0D0D%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M5 16h7l2.6-6 3.4 12 2.4-6H27%22 fill=%22none%22 stroke=%22%230D0D0D%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.min.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 16h7l2.6-6 3.4 12 2.4-6H27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 18"><path d="M1.5 1.5l13 6.8-5.8 1.7-2.6 6z" fill="currentColor" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="story" aria-hidden="true"></canvas>
+<div class="story-pb" id="storyPb" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#" data-cursor="Home"><svg width="26" height="26"><use href="#mark"/></svg><span>kairo</span></a>
+  <nav class="links">
+    <a href="#day">How it works</a>
+    <a href="#signals">Signals</a>
+    <a href="#">Stories</a>
+    <a href="#">Science</a>
+  </nav>
+  <a class="btn-nav" href="#join">Join waitlist</a>
+</header>
+
+<main>
+  <!-- 01 HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <h1 class="h1">
+        <span class="line"><span class="gloss">Your body speaks.</span></span>
+        <span class="line"><span class="gloss">Kairo translates.</span></span>
+      </h1>
+      <p class="lead reveal">Kairo reads your ring, watch and lab results and turns them into one clear answer every morning.</p>
+      <div class="ctas reveal">
+        <a class="btn3d" href="#join" data-cursor="Join">
+          <span>Get early access</span>
+          <span class="orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 A DAY, DECODED -->
+  <section class="day" id="day">
+    <div class="day-pin">
+      <svg class="dial" id="dial" aria-hidden="true"></svg>
+      <div class="chips" id="chips" aria-hidden="true"></div>
+      <svg class="needle" id="needle" aria-hidden="true"><path id="needlePath"/><circle id="needleDot" r="6.5"/></svg>
+
+      <div class="chapter" id="chapter">
+        <p class="label ink"><span class="ch-no">Chapter 01</span> · <span class="ch-name">Wake</span></p>
+        <h2 class="h3 ch-title">Readiness 82.<br>Go hard today.</h2>
+        <p class="body ch-body">HRV is up 9 ms and you slept 7h 42m. Your body can take a tempo run this morning.</p>
+        <div class="ch-stat"><span class="v ch-stat-v">82</span><span class="k ch-stat-k">Readiness</span></div>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="tl-now"><b class="tl-time">06:40</b><span class="tl-name">Wake</span></div>
+        <div class="tl-track">
+          <svg class="tl-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <div class="tl-rail"><div class="tl-fill" id="tlFill"></div><div class="tl-beads" id="tlBeads"></div></div>
+          <svg class="tl-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </div>
+        <div class="tl-nav"><p class="tl-next"><span class="k">Next</span><b class="tl-next-v">09:15 · Focus</b></p><div class="tl-btns"><button class="tl-btn" id="tlPrev" data-cursor="Back" aria-label="Previous chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button><button class="tl-btn dk" id="tlNext" data-cursor="Next" aria-label="Next chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SIGNALS -->
+  <section class="signals" id="signals">
+    <div class="sig-head">
+      <h2 class="h2 split"><span class="line"><span>Every signal.</span></span><span class="line"><span>One story.</span></span></h2>
+      <p class="body">Heart, sleep, glucose and load, read together, never alone. Kairo connects what your devices measure into one picture of you.</p>
+    </div>
+    <div class="sbento">
+      <!-- A · HRV, live from the ring (phone) -->
+      <article class="bcard b-live">
+        <p class="b-live-t">Live from your ring <i class="pulse"></i></p>
+        <span class="b-num" aria-hidden="true">68</span>
+        <div class="phone" aria-hidden="true">
+          <img class="ph-frame" src="assets/photos/phone-frame.png" alt="" width="636" height="1286">
+          <div class="ph-screen">
+            <div class="ph-bar"><b>9:41</b><span class="ph-ic"><svg viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg><svg viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg></span></div>
+            <div class="ph-head"><span class="ph-btn"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span><svg class="ph-mark" viewBox="0 0 32 32"><use href="#mark"/></svg><span class="ph-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span></div>
+            <p class="ph-day">This morning</p>
+            <div class="ph-hrv">
+              <div class="ph-hrv-top"><span>Heart rate variability</span><b>68<small> ms</small></b></div>
+              <div class="ph-bars"><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:64%"></i><i style="--h:55%"></i><i style="--h:70%"></i><i class="on" style="--h:88%"></i></div>
+              <div class="ph-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            </div>
+            <div class="ph-msg">Up 9 ms on your baseline. Your body is ready for intervals.</div>
+            <p class="ph-time"><svg viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>06:40</p>
+            <div class="ph-msg ph-in">Nice. Saving the long run for Sunday.</div>
+            <div class="ph-msg ph-cut">Good call. Sunday looks</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B · Sleep, framed -->
+      <article class="bcard b-sleep">
+        <div class="b-sleep-in">
+          <h3 class="bc-title">Sleep, stage by stage</h3>
+          <p class="bc-body">Deep, light and REM read from every breath and beat, so you know what last night was really worth.</p>
+          <div class="b-sleep-img" style="background-image:url(assets/photos/sig-sleep-natural.jpg)"></div>
+          <div class="hyp" aria-hidden="true">
+            <svg viewBox="0 0 320 64" preserveAspectRatio="none"><path d="M0 14H34V40H70V56H112V30H140V14H170V44H214V56H246V24H280V14H320"/></svg>
+            <div class="hyp-k"><span>23:10</span><span>Deep 1h 48m</span><span>06:40</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- C · sources -->
+      <article class="bcard b-src">
+        <div class="b-src-top"><h3 class="bc-title">Every device, one place</h3></div>
+        <div class="b-src-row">
+          <span class="src o-dawn" title="Ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+          <span class="src o-lilac" title="Watch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg></span>
+          <span class="src o-pearl" title="Heart strap"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <span class="src o-lilac" title="Lab panels"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/></svg></span>
+          <span class="src o-ink" title="Your phone"><svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" fill="currentColor"/><path d="M12 18h.01" stroke="#F4F4F6"/></svg></span>
+        </div>
+      </article>
+
+      <!-- G · glucose -->
+      <article class="bcard b-glu">
+        <div class="b-glu-thumbs"><span style="background-image:url(assets/photos/meal.jpg)"></span><span class="t2"><svg viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span></div>
+        <svg class="tube" viewBox="0 0 300 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="tubeG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C9CCD8"/><stop offset=".22" stop-color="#EDEBF6"/><stop offset=".42" stop-color="#FFD3C2"/><stop offset=".58" stop-color="#FF8A62"/><stop offset=".74" stop-color="#DCD2FA"/><stop offset="1" stop-color="#B9C9F5"/></linearGradient>
+            <linearGradient id="tubeH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path class="tb0" d="M18 104C58 104 70 98 92 70S136 18 160 30 186 112 214 116 256 72 284 76"/>
+          <path class="tb1" d="M18 104C58 104 70 98 92 70S136 18 160 30 186 112 214 116 256 72 284 76"/>
+          <path class="tb2" d="M18 100C58 100 70 94 92 66S136 14 160 26 186 108 214 112 256 68 284 72"/>
+          <circle cx="160" cy="30" r="5.5" class="tdot o"/><circle cx="92" cy="70" r="4.5" class="tdot"/>
+        </svg>
+        <div class="b-glu-copy">
+          <p class="b-glu-v">94<small>%</small><span>in range today</span></p>
+          <h3 class="bc-title">Glucose, meal by meal</h3>
+          <p class="bc-body">See how every plate lands. Peak 118 mg/dL after lunch, back to baseline in 70 minutes.</p>
+        </div>
+      </article>
+
+      <!-- L · load -->
+      <article class="bcard b-load">
+        <h3 class="bc-title">Load, balanced with rest</h3>
+        <div class="load-m" aria-hidden="true">
+          <div><span>Strain</span><b>14.2</b><i><em style="width:71%"></em></i></div>
+          <div><span>Recovery</span><b>82%</b><i><em class="r" style="width:82%"></em></i></div>
+        </div>
+      </article>
+
+      <!-- P · proof -->
+      <article class="bcard b-proof">
+        <div class="avs"><span style="background-image:url(assets/photos/st-maya.jpg)"></span><span style="background-image:url(assets/photos/st-amir.jpg)"></span><span style="background-image:url(assets/photos/st-lena.jpg)"></span><span style="background-image:url(assets/photos/st-jonah.jpg)"></span></div>
+        <div class="proof-t">
+          <span class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></span>
+          <p>12,400 people already waiting</p>
+        </div>
+        <div class="tp" aria-label="Private by design">
+          <canvas class="tp-shield" id="trustShield" aria-hidden="true"></canvas>
+          <div class="tp-copy"><b>Private by design</b><span>Encrypted. Never sold.</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 RHYTHM -> NIGHT -> DAWN (shader story) -->
+  <section class="night" id="night">
+    <div class="night-pin">
+      <div class="nblock nb1"><h2 class="hx one">Every body keeps time.</h2>
+        <div class="nstats"><div><span class="n-orb dawn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><div><p class="t">Chronotype</p><p class="body">Early riser. Peak focus from 9 to 12.</p></div></div><div><span class="n-orb dusk"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><div><p class="t">Consistency</p><p class="body">Bedtime within 22 minutes, 6 of 7 nights.</p></div></div></div></div>
+      <div class="nblock nb2"><p class="label">Night · 23:10</p><h2 class="hx">Recovery happens<br>in the dark.</h2><p class="body">While you sleep, Kairo reads every stage, every breath and every beat. It notices when your heart settles, when deep sleep arrives and what woke you at 3 am, so the morning starts with answers, not guesses.</p></div>
+      <div class="nblock nb3">
+        <p class="label">Night · 02:40</p>
+        <h2 class="h2">Deep sleep, made visible.</h2>
+        <div class="nglass">
+          <div class="ng-head"><span class="ng-live"><i></i>Live</span><span>1h 48m of deep sleep. Your best this month.</span></div>
+          <div class="ng-row">
+            <div><p class="v">1h 48m</p><p class="k">Deep sleep</p></div>
+            <div><p class="v">47 bpm</p><p class="k">Lowest heart rate</p></div>
+            <div><p class="v">−0.4°</p><p class="k">Skin temperature</p></div>
+          </div>
+          <div class="ng-hyp" aria-hidden="true"><i style="flex:1.2"></i><i class="d" style="flex:2"></i><i style="flex:1.4"></i><i class="r" style="flex:1"></i><i class="d" style="flex:1.6"></i><i style="flex:1.8"></i><i class="r" style="flex:1.2"></i><i style="flex:.8"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 KAIRO AI -->
+  <section class="ai" id="ai">
+    <div class="ai-head"><h2 class="h2 split"><span class="line"><span>Learns from everything.</span></span><span class="line"><span>Answers like a friend.</span></span></h2><p class="body">It reads your wearables, labs and days, then answers in plain words, before you have to ask.</p></div>
+    <div class="panel core">
+      <div class="core-grad" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><span class="grain"></span><span class="grain m"></span></div>
+      <span class="tag tag-l"><i></i>Learn</span><span class="tag tag-r"><i></i>Answer</span>
+      <div class="ccard l1"><span class="orbx o-dawn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg></span><div class="ct"><b>Wearables</b><span>Ring, watch, strap</span></div></div>
+      <div class="ccard l2"><span class="orbx o-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/></svg></span><div class="ct"><b>Lab results</b><span>Blood panels, hormones</span></div></div>
+      <div class="ccard l3"><span class="orbx o-pearl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg></span><div class="ct"><b>Your days</b><span>Food, mood, cycle</span></div></div>
+      <div class="ccard r1"><span class="orbx o-dawn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><div class="ct"><b>Morning brief</b><span>One answer at 06:40</span></div></div>
+      <div class="ccard r2"><span class="orbx o-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div class="ct"><b>Coach chat</b><span>Ask anything, any time</span></div></div>
+      <div class="ccard r3"><span class="orbx o-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4" stroke="rgba(0,0,0,.25)"/></svg></span><div class="ct"><b>Doctor report</b><span>Ready to share</span></div></div>
+      <div class="orb-wrap"><div class="orb-glow"></div><div class="orb-img kb pebble"><i class="glass"></i><i class="eye l"></i><i class="eye r"></i><i class="shine"></i></div></div>
+      <div class="core-bar"><span><b>14</b> sources connected</span><span><b>3.1M</b> nights learned from</span><span><b>06:40</b> next morning brief</span></div>
+    </div>
+    <div class="panel chat-panel">
+      <div class="chat" id="chat" data-cursor="Ask">
+        <div class="chat-head"><div class="kb pebble mini"><i class="glass"></i><i class="eye l"></i><i class="eye r"></i></div><div><b>Kairo</b><span><i></i>Online · knows your last 14 nights</span></div></div>
+        <div class="chat-feed" id="chatFeed"></div>
+        <div class="chat-input"><span id="chatTyping"></span><i class="caret"></i><button class="send" aria-label="Send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7M12 19V5"/></svg></button></div>
+      </div>
+      <div class="chat-copy">
+        
+        <h3 class="h3">A coach that has read every heartbeat.</h3>
+        <p class="body">Ask in plain words. Get an answer about your body and a plan for today, not the average one.</p>
+        <div class="asks"><span>Why am I tired today?</span><span>Can I train hard?</span><span>Is lunch spiking me?</span></div>
+        <p class="kpi"><b>31%</b> steadier sleep in 8 weeks <span>Beta, 1,200 members</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 STORIES: card carousel. Pins, then plays on the dot timer -->
+  <section class="stories" id="stories">
+    <div class="st-track">
+      <div class="st-pin">
+        <div class="st-head"><h2 class="h2">Real bodies.<br> Better mornings.</h2><p class="body">Runners, nurses, doctors and new parents, in their own words.</p></div>
+        <div class="st-stage" id="stStage" data-cursor="Drag"></div>
+        <div class="st-dots" id="stDots"></div>
+      </div>
+    </div>
+    <div class="st-stats"><div><p class="v">12,400</p><p class="label">Members on the waitlist</p></div><div><p class="v">3.1M</p><p class="label">Nights analysed in beta</p></div><div><p class="v">+14%</p><p class="label">Average readiness gain</p></div></div>
+  </section>
+
+  <!-- 07 FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq-l">
+      
+      <h2 class="h2">Good<br>questions.</h2>
+      <p class="body">Everything people ask before they trust us with their heart rate.</p>
+      <a class="btn3d small" href="#join" data-cursor="Ask"><span>Ask a question</span><span class="orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <!-- 07 -> 08 HORIZON -->
+  <section class="horizon" id="horizon"><div class="hz-pin"><canvas class="hz-reveal" id="hzReveal" aria-hidden="true"></canvas><span class="hz-grain"></span></div></section>
+
+  <!-- 08 JOIN -->
+  <section class="join" id="join" data-dark>
+    <div class="join-pin">
+      <canvas class="join-swirl" id="joinSwirl" aria-hidden="true"></canvas>
+      <div class="join-pb" id="joinPb" aria-hidden="true"></div>
+      <div class="join-l">
+        <h2 class="hx">Be first to wake up<br>with Kairo.</h2>
+        <form class="join-card" id="joinForm" onsubmit="return false">
+        <div class="field"><svg class="m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><input type="email" placeholder="you@email.com" aria-label="Email" required><button class="btn3d tiny" type="submit"><span>Join</span><span class="orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button></div>
+        <p class="n">One email when your spot opens. No spam, ever.</p>
+        <p class="ok">You're on the list. See you at sunrise.</p>
+      </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FOOTER: a quiet glass pane that slides up over the Join glow (blurs it, doesn't hide it) -->
+  <footer class="footer" id="footer" data-dark>
+    <div class="ft-in">
+      <div class="ft-main"><div class="ft-row">
+        <a class="ft-logo" href="#" aria-label="Kairo home"><svg width="40" height="40" viewBox="0 0 32 32"><use href="#mark"/></svg>kairo</a>
+        <nav class="ft-col"><a href="#day">How it works</a><a href="#signals">Signals</a><a href="#ai">Kairo AI</a><a href="#stories">Stories</a></nav>
+        <div class="ft-col"><a class="hi" href="mailto:hello@kairo.health">hello@kairo.health</a><a class="acc" href="#">Press kit</a>
+          <div class="ft-social"><a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" fill="currentColor"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#0B0B0C" stroke-width="2"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" stroke="#0B0B0C" stroke-width="2.4"/></svg></a><a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" fill="currentColor"/><path d="m10 15 5-3-5-3z" fill="#0B0B0C"/></svg></a></div></div>
+      </div></div>
+      <div class="ft-legal"><span>© 2026 Kairo Health. Not a medical device.</span><span class="ft-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span></div>
+    </div>
+  </footer>
+</main>
+
+<div class="cursor" id="cursor" aria-hidden="true"><svg width="15" height="17"><use href="#arrow"/></svg><span class="pill" id="cursorPill">You</span></div>
+<div class="ghost" id="ghostA" aria-hidden="true"><svg width="24" height="27" viewBox="0 0 16 18"><use href="#arrow"/></svg></div>
+<div class="ghost" id="ghostB" aria-hidden="true"><svg width="24" height="27" viewBox="0 0 16 18"><use href="#arrow"/></svg></div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script src="node_modules/lenis/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

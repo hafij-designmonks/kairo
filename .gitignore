@@ -1,0 +1,7 @@
+.DS_Store
+.backup/
+.claude/
+options/
+cypher-swirl/
+context.md
+node_modules/
